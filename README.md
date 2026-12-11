@@ -26,7 +26,6 @@ A standalone app-store style installer for Windows with a Windows 8.1 Start-scre
 
 | Installer | Size | Description |
 |-----------|------|-------------|
-| `LOM_NoobStore_Setup_v2.7.0.exe` | ~1.5 GB | **Full offline** — all 53 bundled apps included |
 | `LOM_NoobStore_Network_Setup_v2.7.0.exe` | ~3 MB | **Network** — downloads apps on demand from server |
 
 Both installers:
@@ -134,7 +133,5 @@ Third-party apps are owned by their respective vendors and downloaded from offic
 ---
 
 ## Links
-
-- **Releases**: [GitHub Releases](https://github.com/LOM-Noob/lom_store/releases)
-- **Issues**: [GitHub Issues](https://github.com/LOM-Noob/lom_store/issues)
-- **Server (self-host)**: See `lom_admin_server.py` in repo (separate, proprietary)
+- **Server**: No, Its Closed Source for now, Delevoper´s are creating a better server.py for this.
+- **Releases**: [GitHub Releases](https://github.com/NoobRobloxdev/LOM_NoobStore/releases/tag/2.7)
