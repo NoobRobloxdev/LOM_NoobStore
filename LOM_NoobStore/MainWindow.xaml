@@ -1,0 +1,401 @@
+﻿<Window x:Class="LOM_NoobStore.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:sys="clr-namespace:System;assembly=mscorlib"
+        xmlns:local="clr-namespace:LOM_NoobStore"
+        Title="LOM_Noob Store" Height="760" Width="1280"
+        WindowStartupLocation="CenterScreen" WindowState="Maximized"
+        Background="{DynamicResource Brush.Window}" Foreground="{DynamicResource Brush.Text}"
+        FontFamily="Segoe UI">
+    <Window.Resources>
+        <BooleanToVisibilityConverter x:Key="BoolToVis"/>
+        <local:InverseBooleanToVisibilityConverter x:Key="InverseBoolToVis"/>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="300"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Sidebar -->
+        <Grid Grid.Column="0" Background="{DynamicResource Brush.Sidebar}">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <StackPanel Grid.Row="0" Margin="25,35,20,20">
+                <TextBlock Text="LOM_Noob Store" FontSize="26" FontWeight="Light"
+                           Foreground="{DynamicResource Brush.SidebarText}"/>
+                <TextBlock Text="Software Library" FontSize="12"
+                           Foreground="{DynamicResource Brush.SidebarMuted}" Margin="0,2,0,0"/>
+            </StackPanel>
+
+            <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                <StackPanel x:Name="CategoriesPanel" Margin="0,5,0,0"/>
+            </ScrollViewer>
+
+            <StackPanel Grid.Row="2" Margin="18,0,18,22">
+                <TextBlock x:Name="StatusText" Text="Starting..." FontSize="11"
+                           Foreground="{DynamicResource Brush.SidebarMuted}"
+                           TextWrapping="Wrap" Margin="2,0,2,10"/>
+
+                <!-- Optional local account chip -->
+                <Button x:Name="AccountButton" Click="AccountButton_Click" Height="56"
+                        BorderThickness="0" Cursor="Hand" Background="#1AFFFFFF"
+                        HorizontalContentAlignment="Stretch" ToolTip="Account settings">
+                    <Grid Margin="9,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Border Width="38" Height="38" CornerRadius="19" Background="#33FFFFFF"
+                                VerticalAlignment="Center">
+                            <Grid>
+                                <TextBlock x:Name="AccountInitialText" Text="?" FontSize="16"
+                                           FontWeight="SemiBold" Foreground="White"
+                                           HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                <Border CornerRadius="19">
+                                    <Border.Background>
+                                        <ImageBrush x:Name="AccountAvatarBrush" Stretch="UniformToFill"/>
+                                    </Border.Background>
+                                </Border>
+                            </Grid>
+                        </Border>
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="10,0,0,0">
+                            <TextBlock x:Name="AccountNameText" Text="Guest" FontSize="13"
+                                       FontWeight="SemiBold" Foreground="{DynamicResource Brush.SidebarText}"
+                                       TextTrimming="CharacterEllipsis"/>
+                            <TextBlock x:Name="AccountSubText" Text="No account - click to sign up"
+                                       FontSize="10" Foreground="{DynamicResource Brush.SidebarMuted}"
+                                       TextTrimming="CharacterEllipsis" Margin="0,2,0,0"/>
+                        </StackPanel>
+                    </Grid>
+                </Button>
+
+                <Button x:Name="SettingsButton" Content="Settings" Click="SettingsButton_Click"
+                        Height="40" Margin="0,10,0,0" Background="{DynamicResource Brush.Accent}"
+                        Foreground="{DynamicResource Brush.OnAccent}" BorderThickness="0"
+                        FontSize="14" Cursor="Hand"/>
+            </StackPanel>
+        </Grid>
+
+        <!-- Main content -->
+        <Grid Grid.Column="1" Margin="40,26,40,26" x:Name="ContentRoot">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <Grid Grid.Row="0" x:Name="HeaderPanel">
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock x:Name="HeaderText" Text="Top Downloads" FontSize="32" FontWeight="Light"
+                               Foreground="{DynamicResource Brush.Accent}"/>
+                    <TextBlock x:Name="SubHeaderText" Text="Click any tile to preview and install."
+                               FontSize="13" Foreground="{DynamicResource Brush.Muted}" Margin="0,4,0,0" TextWrapping="Wrap"/>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                    <TextBox x:Name="SearchBox" Width="210" Height="34" Padding="8,0"
+                             VerticalContentAlignment="Center" FontSize="13"
+                             Background="{DynamicResource Brush.Input}"
+                             Foreground="{DynamicResource Brush.Text}"
+                             BorderBrush="{DynamicResource Brush.Border}"
+                             CaretBrush="{DynamicResource Brush.Text}"
+                             TextChanged="SearchBox_TextChanged"
+                             ToolTip="Search apps"/>
+                    <Border Margin="14,0,0,0" BorderBrush="{DynamicResource Brush.Border}" BorderThickness="1">
+                        <StackPanel Orientation="Horizontal">
+                            <Button x:Name="TilesViewButton" Content="Tiles" Height="32" Padding="14,0"
+                                    BorderThickness="0" Cursor="Hand" Click="TilesViewButton_Click"
+                                    ToolTip="Windows 8.1 style tiles"/>
+                            <Button x:Name="ListViewButton" Content="List" Height="32" Padding="14,0"
+                                    BorderThickness="0" Cursor="Hand" Click="ListViewButton_Click"
+                                    ToolTip="Detailed list"/>
+                        </StackPanel>
+                    </Border>
+                    <Button x:Name="RefreshButton" Content="Refresh" Height="34" Padding="14,0"
+                            Margin="10,0,0,0" Click="RefreshButton_Click"
+                            Background="{DynamicResource Brush.Accent}"
+                            Foreground="{DynamicResource Brush.OnAccent}" BorderThickness="0" Cursor="Hand"/>
+                </StackPanel>
+            </Grid>
+
+            <Border Grid.Row="1" Height="1" Background="{DynamicResource Brush.Border}" Margin="0,18,0,8"/>
+
+            <!-- Windows 8.1 Start-screen style tiles -->
+            <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto" x:Name="TileScroll">
+                <ItemsControl x:Name="TileView">
+                    <ItemsControl.GroupStyle>
+                        <GroupStyle>
+                            <GroupStyle.HeaderTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding Name}" FontSize="14" FontWeight="SemiBold"
+                                               Foreground="{DynamicResource Brush.Muted}"
+                                               Margin="8,18,0,6"/>
+                                </DataTemplate>
+                            </GroupStyle.HeaderTemplate>
+                            <GroupStyle.Panel>
+                                <ItemsPanelTemplate>
+                                    <WrapPanel Orientation="Horizontal"/>
+                                </ItemsPanelTemplate>
+                            </GroupStyle.Panel>
+                        </GroupStyle>
+                    </ItemsControl.GroupStyle>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border Width="{DynamicResource TileSize}" Height="{DynamicResource TileSize}"
+                                    Margin="8" Background="{Binding TileBrush}" Cursor="Hand"
+                                    ToolTip="Click to preview and install"
+                                    MouseLeftButtonUp="AppRow_Click">
+                                <Grid Margin="14">
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="*"/>
+                                        <RowDefinition Height="Auto"/>
+                                    </Grid.RowDefinitions>
+                                    <Image Source="{Binding IconPath}" Width="{DynamicResource TileIcon}"
+                                           Height="{DynamicResource TileIcon}" HorizontalAlignment="Left"
+                                           VerticalAlignment="Top"/>
+                                    <StackPanel Grid.Row="2">
+                                        <TextBlock Text="{Binding Name}" Foreground="White" FontSize="15"
+                                                   FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+                                        <TextBlock Text="{Binding VersionLabel}" Foreground="#CCFFFFFF" FontSize="11"
+                                                   TextTrimming="CharacterEllipsis"/>
+                                        <ProgressBar Value="{Binding Progress}" Maximum="100" Height="4" Margin="0,6,0,0"
+                                                     Foreground="White" Background="#33FFFFFF" BorderThickness="0"
+                                                     Visibility="{Binding IsBusy, Converter={StaticResource BoolToVis}}"/>
+                                        <TextBlock Text="{Binding ProgressText}" Foreground="#E6FFFFFF" FontSize="10"
+                                                   TextTrimming="CharacterEllipsis" Margin="0,4,0,0"
+                                                   Visibility="{Binding IsBusy, Converter={StaticResource BoolToVis}}"/>
+                                        <TextBlock Text="{Binding Status}" Foreground="#E6FFFFFF" FontSize="10"
+                                                   Margin="0,3,0,0" Visibility="{Binding IsInstalled, Converter={StaticResource BoolToVis}}"/>
+                                    </StackPanel>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+
+            <!-- Detailed list view -->
+            <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto" x:Name="ListScroll" Visibility="Collapsed">
+                <ItemsControl x:Name="AppsListView">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border BorderBrush="{DynamicResource Brush.Border}" BorderThickness="0,0,0,1"
+                                    Padding="{DynamicResource RowPadding}" Margin="{DynamicResource RowMargin}"
+                                    Background="Transparent" Cursor="Hand" ToolTip="Click to preview"
+                                    MouseLeftButtonUp="AppRow_Click">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="120"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="240"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <Border Grid.Column="0" Width="{DynamicResource IconBox}"
+                                            Height="{DynamicResource IconBox}"
+                                            Background="{DynamicResource Brush.Panel}"
+                                            HorizontalAlignment="Left" CornerRadius="6">
+                                        <Image Source="{Binding IconPath}" Width="{DynamicResource IconImg}"
+                                               Height="{DynamicResource IconImg}"
+                                               HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+
+                                    <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="10,0,20,0">
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock Text="{Binding Name}" FontSize="{DynamicResource RowNameFont}"
+                                                       FontWeight="Light" Foreground="{DynamicResource Brush.Accent}"/>
+                                            <TextBlock Text="{Binding VersionLabel}" FontSize="13"
+                                                       Foreground="{DynamicResource Brush.Subtle}" Margin="10,6,0,0"/>
+                                        </StackPanel>
+                                        <TextBlock Text="{Binding Category}" FontSize="13"
+                                                   Foreground="{DynamicResource Brush.Muted}" Margin="0,4,0,8"/>
+                                        <TextBlock Text="{Binding Description}" FontSize="{DynamicResource RowDescFont}"
+                                                   Foreground="{DynamicResource Brush.Text}" TextWrapping="Wrap"/>
+                                    </StackPanel>
+
+                                    <StackPanel Grid.Column="2" VerticalAlignment="Center"
+                                                HorizontalAlignment="Right" Width="220">
+                                        <Button Content="{Binding Status}" IsEnabled="{Binding CanInstall}"
+                                                Click="InstallButton_Click"
+                                                Visibility="{Binding IsInstalled, Converter={StaticResource InverseBoolToVis}}"
+                                                Height="40" Background="{DynamicResource Brush.Accent}"
+                                                Foreground="{DynamicResource Brush.OnAccent}"
+                                                FontSize="14" FontWeight="SemiBold" BorderThickness="0" Cursor="Hand"/>
+                                        <Button Content="Uninstall" IsEnabled="{Binding CanUninstall}"
+                                                Click="UninstallButton_Click"
+                                                Visibility="{Binding IsInstalled, Converter={StaticResource BoolToVis}}"
+                                                Height="40" Background="{DynamicResource Brush.Danger}"
+                                                Foreground="White"
+                                                FontSize="14" FontWeight="SemiBold" BorderThickness="0" Cursor="Hand"/>
+                                        <ProgressBar Value="{Binding Progress}" Maximum="100" Height="6" Margin="0,8,0,0"
+                                                     Foreground="{DynamicResource Brush.Accent}"
+                                                     Background="{DynamicResource Brush.ProgressBg}"
+                                                     Visibility="{Binding IsBusy, Converter={StaticResource BoolToVis}}"/>
+                                        <Grid Margin="0,5,0,0"
+                                              Visibility="{Binding IsBusy, Converter={StaticResource BoolToVis}}">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Text="{Binding ProgressText}" FontSize="11"
+                                                       Foreground="{DynamicResource Brush.Muted}"
+                                                       TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
+                                            <Button Grid.Column="1" Content="Cancel" FontSize="11" Padding="8,2"
+                                                    Margin="6,0,0,0" BorderThickness="0" Cursor="Hand"
+                                                    Background="{DynamicResource Brush.Panel}"
+                                                    Foreground="{DynamicResource Brush.Text}"
+                                                    Click="CancelOperation_Click"
+                                                    Visibility="{Binding IsBusy, Converter={StaticResource BoolToVis}}"/>
+                                        </Grid>
+                                    </StackPanel>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+        </Grid>
+
+        <!-- App preview / details overlay -->
+        <Grid x:Name="DetailOverlay" Grid.Column="1" Visibility="Collapsed" Panel.ZIndex="10"
+              Background="{DynamicResource Brush.Overlay}">
+            <Border x:Name="DetailCard" Background="{DynamicResource Brush.Card}" CornerRadius="10"
+                    Width="760" MaxHeight="640" VerticalAlignment="Center" HorizontalAlignment="Center" Margin="20">
+                <Border.Effect>
+                    <DropShadowEffect BlurRadius="24" ShadowDepth="0" Opacity="0.35"/>
+                </Border.Effect>
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- Preview header -->
+                    <Border Grid.Row="0" Background="{DynamicResource Brush.Accent}" CornerRadius="10,10,0,0" Padding="28,22">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <Border Grid.Column="0" Width="84" Height="84" Background="White" CornerRadius="8" Margin="0,0,20,0">
+                                <Image Source="{Binding IconPath}" Width="64" Height="64"
+                                       HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                            <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                <TextBlock Text="{Binding Name}" FontSize="26" FontWeight="Light"
+                                           Foreground="White" TextWrapping="Wrap"/>
+                                <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
+                                    <TextBlock Text="{Binding VersionLabel}" FontSize="14" Foreground="#E6FFFFFF"/>
+                                    <TextBlock Text="  •  " FontSize="14" Foreground="#B3FFFFFF"/>
+                                    <TextBlock Text="{Binding Category}" FontSize="14" Foreground="#E6FFFFFF"/>
+                                </StackPanel>
+                            </StackPanel>
+                            <Button Grid.Column="2" Content="✕" Width="36" Height="36" FontSize="16"
+                                    Background="#33FFFFFF" Foreground="White" BorderThickness="0" Cursor="Hand"
+                                    VerticalAlignment="Top" Click="DetailClose_Click"/>
+                        </Grid>
+                    </Border>
+
+                    <!-- Preview body -->
+                    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Padding="28,22">
+                        <StackPanel>
+                            <TextBlock Text="About this app" FontSize="14" FontWeight="SemiBold"
+                                       Foreground="{DynamicResource Brush.Accent}" Margin="0,0,0,8"/>
+                            <TextBlock Text="{Binding Description}" FontSize="14"
+                                       Foreground="{DynamicResource Brush.Text}" TextWrapping="Wrap" Margin="0,0,0,22"/>
+
+                            <TextBlock Text="Details" FontSize="14" FontWeight="SemiBold"
+                                       Foreground="{DynamicResource Brush.Accent}" Margin="0,0,0,10"/>
+                            <Grid Margin="0,0,0,7">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="140"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="Installer type" Foreground="{DynamicResource Brush.Muted}" FontSize="13"/>
+                                <TextBlock Grid.Column="1" Text="{Binding Type}" FontSize="13"
+                                           Foreground="{DynamicResource Brush.Text}"/>
+                            </Grid>
+                            <Grid Margin="0,0,0,7">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="140"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="Download size" Foreground="{DynamicResource Brush.Muted}" FontSize="13"/>
+                                <TextBlock Grid.Column="1" Text="{Binding SizeText}" FontSize="13"
+                                           Foreground="{DynamicResource Brush.Text}" TextWrapping="Wrap"/>
+                            </Grid>
+                            <Grid Margin="0,0,0,7">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="140"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="Installer file" Foreground="{DynamicResource Brush.Muted}" FontSize="13"/>
+                                <TextBlock Grid.Column="1" Text="{Binding File}" FontSize="13"
+                                           Foreground="{DynamicResource Brush.Text}" TextWrapping="Wrap"/>
+                            </Grid>
+                            <Grid Margin="0,0,0,7">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="140"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="Install arguments" Foreground="{DynamicResource Brush.Muted}" FontSize="13"/>
+                                <TextBlock Grid.Column="1" Text="{Binding InstallArgs}" FontSize="13"
+                                           Foreground="{DynamicResource Brush.Text}" TextWrapping="Wrap"/>
+                            </Grid>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="140"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="Source" Foreground="{DynamicResource Brush.Muted}" FontSize="13"/>
+                                <TextBlock Grid.Column="1" Text="{Binding SourcePath}" FontSize="12"
+                                           Foreground="{DynamicResource Brush.Muted}" TextWrapping="Wrap"/>
+                            </Grid>
+                        </StackPanel>
+                    </ScrollViewer>
+
+                    <!-- Preview footer -->
+                    <Border Grid.Row="2" BorderBrush="{DynamicResource Brush.Border}" BorderThickness="0,1,0,0" Padding="28,18">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0" Text="Install or uninstall the app from here."
+                                       FontSize="12" Foreground="{DynamicResource Brush.Subtle}" VerticalAlignment="Center"/>
+                            <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right">
+                                <Button Content="Cancel" Click="CancelOperation_Click"
+                                        Visibility="{Binding IsBusy, Converter={StaticResource BoolToVis}}"
+                                        Height="40" Padding="14,0" Margin="0,0,12,0"
+                                        Background="{DynamicResource Brush.Panel}"
+                                        Foreground="{DynamicResource Brush.Text}"
+                                        BorderThickness="0" Cursor="Hand"/>
+                                <ProgressBar Value="{Binding Progress}" Maximum="100" Width="120" Height="6" Margin="0,0,14,0"
+                                             VerticalAlignment="Center" Foreground="{DynamicResource Brush.Accent}"
+                                             Background="{DynamicResource Brush.ProgressBg}"
+                                             Visibility="{Binding IsBusy, Converter={StaticResource BoolToVis}}"/>
+                                <Button Content="{Binding Status}" IsEnabled="{Binding CanInstall}" Click="InstallButton_Click"
+                                        Visibility="{Binding IsInstalled, Converter={StaticResource InverseBoolToVis}}"
+                                        Width="150" Height="40" Background="{DynamicResource Brush.Accent}"
+                                        Foreground="{DynamicResource Brush.OnAccent}"
+                                        FontSize="14" FontWeight="SemiBold" BorderThickness="0" Cursor="Hand"/>
+                                <Button Content="Uninstall" IsEnabled="{Binding CanUninstall}" Click="UninstallButton_Click"
+                                        Visibility="{Binding IsInstalled, Converter={StaticResource BoolToVis}}"
+                                        Width="150" Height="40" Background="{DynamicResource Brush.Danger}"
+                                        Foreground="White"
+                                        FontSize="14" FontWeight="SemiBold" BorderThickness="0" Cursor="Hand"/>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>

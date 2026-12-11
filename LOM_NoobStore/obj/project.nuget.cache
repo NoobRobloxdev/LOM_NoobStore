@@ -1,0 +1,15 @@
+{
+  "version": 2,
+  "dgSpecHash": "c9+i63Dz8z4=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\LOM_Noob\\Desktop\\lom_store\\LOM_NoobStore\\LOM_NoobStore.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\LOM_Noob\\.nuget\\packages\\microsoft.netframework.referenceassemblies\\1.0.3\\microsoft.netframework.referenceassemblies.1.0.3.nupkg.sha512",
+    "C:\\Users\\LOM_Noob\\.nuget\\packages\\microsoft.netframework.referenceassemblies.net451\\1.0.3\\microsoft.netframework.referenceassemblies.net451.1.0.3.nupkg.sha512",
+    "C:\\Users\\LOM_Noob\\.nuget\\packages\\microsoft.netcore.app.ref\\8.0.31\\microsoft.netcore.app.ref.8.0.31.nupkg.sha512",
+    "C:\\Users\\LOM_Noob\\.nuget\\packages\\microsoft.windowsdesktop.app.ref\\8.0.31\\microsoft.windowsdesktop.app.ref.8.0.31.nupkg.sha512",
+    "C:\\Users\\LOM_Noob\\.nuget\\packages\\microsoft.aspnetcore.app.ref\\8.0.31\\microsoft.aspnetcore.app.ref.8.0.31.nupkg.sha512",
+    "C:\\Users\\LOM_Noob\\.nuget\\packages\\microsoft.netcore.app.host.win-x64\\8.0.31\\microsoft.netcore.app.host.win-x64.8.0.31.nupkg.sha512"
+  ],
+  "logs": []
+}
