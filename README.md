@@ -2,6 +2,7 @@
 
 A standalone app-store style installer for Windows with a Windows 8.1 Start-screen tile view. Every app in the catalog is chosen (or pinned to the last suitable version) to run on **Windows 8 / 8.1 / 10 / 11**.
 
+**IP TO CONNECT:** nothing now
 ---
 
 ## Features
