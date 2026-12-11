@@ -2,8 +2,6 @@
 
 A standalone app-store style installer for Windows with a Windows 8.1 Start-screen tile view. Every app in the catalog is chosen (or pinned to the last suitable version) to run on **Windows 8 / 8.1 / 10 / 11**.
 
-![LOM_Noob Store Screenshot](docs/screenshot.png)
-
 ---
 
 ## Features
@@ -118,20 +116,12 @@ Settings saved to `%APPDATA%\LOM_NoobStore\settings.ini`
 
 ---
 
-## Screenshots
-
-| Tiles View | List View | Settings |
-|------------|-----------|----------|
-| ![Tiles](docs/tiles.png) | ![List](docs/list.png) | ![Settings](docs/settings.png) |
-
----
-
 ## System Requirements
 
 | OS | Runtime |
 |----|---------|
 | Windows 8 / 8.1 | .NET Framework 4.5.1 (built-in) |
-| Windows 10 1607+ / 11 | .NET Framework 4.5.1 or .NET 8 Desktop Runtime |
+| Windows 10 1607+ / 11 | .NET Framework 4.5.1 or .NET 8 Desktop Runtime | (Github Limit over 100 files so only Windows 8/8.1 is)
 
 ---
 
